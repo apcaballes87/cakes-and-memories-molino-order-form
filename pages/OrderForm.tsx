@@ -22,7 +22,7 @@ const productOptions = {
 };
 
 // Event dates (YYYY-MM-DD) the Cavite branch is not taking orders for.
-const BLOCKED_DATES = ['2026-12-31'];
+const BLOCKED_DATES = ['2026-12-31', '2027-01-01'];
 const BLOCKED_DATE_MESSAGE = 'Our Cavite branch is fully booked for this date. Please choose another date.';
 
 const OrderForm = (): React.JSX.Element => {
