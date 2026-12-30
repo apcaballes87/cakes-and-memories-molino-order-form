@@ -21,6 +21,9 @@ const productOptions = {
   }
 };
 
+// Event dates (YYYY-MM-DD) the Cavite branch is not taking orders for.
+const BLOCKED_DATES = ['2026-12-31'];
+const BLOCKED_DATE_MESSAGE = 'Our Cavite branch is not accepting orders for this date. Please choose another date.';
 
 const OrderForm = (): React.JSX.Element => {
   const { subscriberId, numProducts } = useParams();
@@ -81,11 +84,16 @@ const OrderForm = (): React.JSX.Element => {
   const isPickup = watch('isPickup');
   const isDifferentReceiver = watch('isDifferentReceiver');
   const watchedProducts = watch('products');
+  const isDateBlocked = BLOCKED_DATES.includes(watch('dateEvent'));
 
   const { onChange: paymentScreenshotOnChange, ...paymentScreenshotRegister } = register("paymentScreenshot");
 
 
   const onSubmit = async (data: OrderFormData) => {
+    if (BLOCKED_DATES.includes(data.dateEvent)) {
+        document.getElementById('dateEvent')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+    }
     setIsSubmitting(true);
     try {
         const orderNumberForDisplay = `ORD-${Date.now()}`;
@@ -268,7 +276,7 @@ const OrderForm = (): React.JSX.Element => {
           </FormSection>
 
           <FormSection title="Date & Time of Event">
-            <Input<OrderFormData> label="Date of Event" name="dateEvent" register={register} type="date" required min={today} />
+            <Input<OrderFormData> label="Date of Event" name="dateEvent" register={register} type="date" required min={today} error={isDateBlocked ? BLOCKED_DATE_MESSAGE : undefined} />
             <div className="mb-4">
                 <label htmlFor="timeEvent" className="block text-sm font-medium text-gray-700 mb-1">Time of Event</label>
                 <input
